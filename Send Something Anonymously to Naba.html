@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Send Something Anonymously to Naba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beige: {
+              50: '#FBF7F2',
+              100: '#F6EFE7',
+              200: '#EDE2D4',
+              300: '#DCCBB8',
+              400: '#C4AF98'
+            },
+            blush: {
+              50: '#FDF4F6',
+              100: '#F9E5EA',
+              200: '#F2CED7',
+              300: '#E5AEBD',
+              400: '#D48A9E',
+              500: '#B8667C'
+            },
+            cocoa: {
+              600: '#7B5C60',
+              700: '#5E4246',
+              800: '#452E32',
+              900: '#321F23'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light only;
+      --bg-cream: #F6EFE7;
+      --bg-blush: #F9E5EA;
+      --card-surface: rgba(255, 252, 249, 0.88);
+      --border-soft: #E5D4C8;
+      --rose-accent: #C77A8E;
+      --rose-deep: #A65A6E;
+      --ink-main: #452E32;
+      --ink-muted: #7B5C60;
+    }
+
+    html, body {
+      color-scheme: light only;
+      background-color: #F6EFE7;
+      color: #452E32;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--ink-main);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(242, 206, 215, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(249, 229, 234, 0.85) 0%, transparent 42%),
+        radial-gradient(circle at 80% 88%, rgba(220, 203, 184, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(235, 184, 198, 0.45) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+
+    .paper-card {
+      background: var(--card-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(220, 203, 184, 0.85);
+      box-shadow:
+        0 20px 50px -24px rgba(102, 58, 67, 0.18),
+        0 2px 8px -2px rgba(102, 58, 67, 0.06);
+    }
+
+    .stationery-input {
+      background: #FDFBF8;
+      border: 1px solid #E2D1C4;
+      color: #452E32;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .stationery-input:focus {
+      outline: none;
+      border-color: #D48A9E;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(229, 174, 189, 0.28);
+    }
+
+    .stationery-input::placeholder {
+      color: #A68D8E;
+    }
+
+    .btn-seal {
+      background: linear-gradient(135deg, #D995A7 0%, #BD6F84 100%);
+      color: #FFFBF8;
+      box-shadow: 0 8px 20px -6px rgba(166, 90, 110, 0.48);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-seal:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 12px 24px -6px rgba(166, 90, 110, 0.56);
+    }
+
+    .btn-seal:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-seal:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+
+    .divider-lace {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #DECBC0 25%, #E8B8C5 50%, #DECBC0 75%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-cocoa-900">
+  <div class="min-h-screen flex flex-col items-center justify-between px-4 py-8 sm:py-12">
+
+    <!-- Minimal Top Brand -->
+    <header class="w-full max-w-xl flex items-center justify-center mb-6 sm:mb-8">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blush-100 border border-blush-200 text-blush-500">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 7l9 6 9-6"></path>
+          </svg>
+        </span>
+        <span class="text-xs font-medium tracking-[0.18em] uppercase text-cocoa-600">Anonymous Inbox</span>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-xl flex-1 flex flex-col justify-center">
+
+      <section id="viewWrite" class="paper-card rounded-3xl p-6 sm:p-10 animate-fade-up">
+
+        <!-- Form Header -->
+        <div class="text-center mb-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blush-50 border border-blush-200 text-[11px] font-medium tracking-[0.14em] uppercase text-blush-500 mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-blush-400"></span>
+            100% Anonymous
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-[2.35rem] leading-[1.15] font-semibold text-cocoa-800 tracking-tight">
+            Send Something Anonymously to Naba
+          </h1>
+        </div>
+
+        <div class="divider-lace mb-7"></div>
+
+        <!-- Message Form (Web3Forms) -->
+        <form id="secretForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-5" novalidate>
+          <input type="hidden" name="access_key" id="accessKeyInput" value="d2e4a8c4-8380-458f-8ea8-ed889f0e541a" />
+          <input type="hidden" name="subject" value="New Anonymous Message for Naba" />
+          <input type="hidden" name="from_name" value="Anonymous Inbox" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
+          <!-- Message Body -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="messageInput" class="text-xs font-medium uppercase tracking-[0.12em] text-cocoa-600">
+                Your secret message
+              </label>
+              <span id="charCount" class="text-[11px] text-cocoa-600 tabular-nums">0 / 1000</span>
+            </div>
+            <textarea
+              id="messageInput"
+              name="message"
+              rows="5"
+              maxlength="1000"
+              required
+              placeholder="Write whatever is on your mind..."
+              class="stationery-input w-full rounded-2xl p-4 text-sm leading-relaxed resize-none"
+            ></textarea>
+            <p id="messageError" class="hidden mt-1.5 text-xs text-rose-700 font-medium">
+              Please write a message before sending.
+            </p>
+
+            <!-- Starter Prompts -->
+            <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] text-cocoa-600 mr-1">Starters:</span>
+              <button type="button" data-prompt="Something I have always wanted to tell you is "
+                class="starter-btn text-[11px] px-2.5 py-1 rounded-lg bg-blush-50 border border-blush-200/80 text-cocoa-700 hover:bg-blush-100 transition-colors">
+                Always wanted to say
+              </button>
+              <button type="button" data-prompt="My honest opinion about you: "
+                class="starter-btn text-[11px] px-2.5 py-1 rounded-lg bg-blush-50 border border-blush-200/80 text-cocoa-700 hover:bg-blush-100 transition-colors">
+                Honest opinion
+              </button>
+              <button type="button" data-prompt="A question I am curious to ask you: "
+                class="starter-btn text-[11px] px-2.5 py-1 rounded-lg bg-blush-50 border border-blush-200/80 text-cocoa-700 hover:bg-blush-100 transition-colors">
+                Ask a question
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Alias -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="aliasInput" class="text-xs font-medium uppercase tracking-[0.12em] text-cocoa-600">
+                Optional hint or alias
+              </label>
+              <span class="text-[11px] text-cocoa-600">Leave blank to stay completely unknown</span>
+            </div>
+            <input
+              id="aliasInput"
+              name="alias"
+              type="text"
+              maxlength="60"
+              placeholder="Anonymous"
+              class="stationery-input w-full rounded-xl px-4 py-2.5 text-sm"
+            />
+          </div>
+
+          <!-- Privacy Note -->
+          <div class="flex items-start gap-2.5 rounded-2xl bg-beige-100/90 border border-beige-200 px-4 py-3 text-xs text-cocoa-600">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-blush-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <p class="leading-relaxed">
+              No login, no email address, and no real name are collected. Only the note you write above is delivered to Naba's inbox.
+            </p>
+          </div>
+
+          <!-- Submit Button -->
+          <button id="submitBtn" type="submit"
+            class="btn-seal w-full py-3.5 rounded-2xl text-sm font-medium tracking-wide flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span id="submitLabel">Send Secret Message</span>
+          </button>
+
+          <p id="errorBanner" class="hidden text-center text-xs text-rose-700 font-medium leading-relaxed"></p>
+        </form>
+
+        <!-- Success Confirmation State -->
+        <div id="successState" class="hidden text-center py-6 animate-fade-up">
+          <div class="mx-auto w-14 h-14 rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center text-blush-500 mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+
+          <h2 class="font-serif text-3xl font-semibold text-cocoa-800">
+            Your note has been sealed
+          </h2>
+          <p id="successSubtext" class="mt-2.5 text-sm text-cocoa-600 max-w-sm mx-auto leading-relaxed">
+            Your anonymous message has been sent to Naba's inbox. No personal details were attached.
+          </p>
+
+          <!-- Preview of Sent Envelope -->
+          <div class="mt-6 text-left rounded-2xl bg-beige-50 border border-beige-300/80 p-4 max-w-md mx-auto">
+            <div class="flex items-center justify-end text-[11px] uppercase tracking-[0.12em] text-cocoa-600 mb-2">
+              <span id="previewAlias">From: Anonymous</span>
+            </div>
+            <p id="previewText" class="text-sm text-cocoa-800 whitespace-pre-wrap break-words leading-relaxed"></p>
+          </div>
+
+          <div class="mt-7 flex items-center justify-center">
+            <button id="sendAnotherBtn" type="button"
+              class="btn-seal px-6 py-2.5 rounded-full text-xs font-medium tracking-wide">
+              Send Another Message
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-xl text-center mt-8 text-xs text-cocoa-600/90">
+      <p>Made for anonymous notes to Naba</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const accessKeyInput = document.getElementById('accessKeyInput');
+      const messageInput = document.getElementById('messageInput');
+      const aliasInput = document.getElementById('aliasInput');
+      const charCount = document.getElementById('charCount');
+      const messageError = document.getElementById('messageError');
+      const errorBanner = document.getElementById('errorBanner');
+      const secretForm = document.getElementById('secretForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const submitLabel = document.getElementById('submitLabel');
+
+      const successState = document.getElementById('successState');
+      const successSubtext = document.getElementById('successSubtext');
+      const previewAlias = document.getElementById('previewAlias');
+      const previewText = document.getElementById('previewText');
+      const sendAnotherBtn = document.getElementById('sendAnotherBtn');
+
+      document.querySelectorAll('.starter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prefix = btn.dataset.prompt || '';
+          messageInput.value = prefix;
+          charCount.textContent = `${messageInput.value.length} / 1000`;
+          messageError.classList.add('hidden');
+          messageInput.focus();
+        });
+      });
+
+      messageInput.addEventListener('input', () => {
+        charCount.textContent = `${messageInput.value.length} / 1000`;
+        if (messageInput.value.trim().length > 0) {
+          messageError.classList.add('hidden');
+        }
+      });
+
+      sendAnotherBtn.addEventListener('click', () => {
+        successState.classList.add('hidden');
+        secretForm.classList.remove('hidden');
+        errorBanner.classList.add('hidden');
+        messageInput.value = '';
+        aliasInput.value = '';
+        charCount.textContent = '0 / 1000';
+        messageInput.focus();
+      });
+
+      secretForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = messageInput.value.trim();
+        const alias = aliasInput.value.trim() || 'Anonymous';
+        const accessKey = accessKeyInput.value.trim();
+
+        if (!message) {
+          messageError.classList.remove('hidden');
+          messageInput.focus();
+          return;
+        }
+
+        messageError.classList.add('hidden');
+        errorBanner.classList.add('hidden');
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Sealing note...';
+
+        let deliveredRemotely = false;
+        const hasRealKey = accessKey && accessKey !== 'YOUR_WEB3FORMS_ACCESS_KEY';
+
+        if (hasRealKey) {
+          try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                access_key: accessKey,
+                subject: 'New Anonymous Message for Naba',
+                from_name: alias,
+                message: message,
+                alias: alias
+              })
+            });
+            const result = await response.json();
+            if (response.ok && result.success) {
+              deliveredRemotely = true;
+            } else {
+              errorBanner.textContent = result.message || 'Could not send right now. Please try again.';
+              errorBanner.classList.remove('hidden');
+              submitBtn.disabled = false;
+              submitLabel.textContent = 'Send Secret Message';
+              return;
+            }
+          } catch (err) {
+            errorBanner.textContent = 'Network error while sending. Please check your connection and try again.';
+            errorBanner.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitLabel.textContent = 'Send Secret Message';
+            return;
+          }
+        }
+
+        previewAlias.textContent = `From: ${alias}`;
+        previewText.textContent = message;
+
+        if (deliveredRemotely) {
+          successSubtext.textContent = 'Your anonymous note was sent to Naba\'s inbox. No email or identity was attached.';
+        } else {
+          successSubtext.textContent = 'Preview mode: add your Web3Forms Access Key in the HTML file so messages are delivered directly to your inbox.';
+        }
+
+        secretForm.classList.add('hidden');
+        successState.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Send Secret Message';
+      });
+    })();
+  </script>
+</body>
+</html>
